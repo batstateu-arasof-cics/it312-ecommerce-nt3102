@@ -26,7 +26,7 @@ Keeps `products.stock` correct: deducts on orders, restores on cancellation, rec
 > - [x] Low-stock threshold in `config/inventory.php` (`LOW_STOCK_THRESHOLD`, default 5) and `lowStock()`
 
 **Your work: Must items (graded)**
-- [ ] 1. `restoreStock()`: add quantities back, record `cancel` movements, run only once per order
+- [x] 1. `restoreStock()`: add quantities back, record `cancel` movements, run only once per order
 - [ ] 2. Fire `StockLow` when a sale takes a product to or below the threshold
 - [ ] 3. Admin stock page (`/admin/inventory`): every product's stock with a restock form that records a `restock` movement
 - [ ] 4. Feature tests: order deducts, cancel restores once, restock adds, `StockLow` fires (`Event::fake()`)
@@ -39,7 +39,7 @@ Keeps `products.stock` correct: deducts on orders, restores on cancellation, rec
 | Method | Parameters | Returns | Status |
 | --- | --- | --- | --- |
 | `deductStock` | `Order $order` | `void` | Done |
-| `restoreStock` | `Order $order` | `void` | **Must 1** |
+| `restoreStock` | `Order $order` | `void` | Done |
 | `lowStock` | — | `Collection` of `Product` | Done |
 
 ## Events
@@ -64,9 +64,10 @@ None yet.
 
 ## Setup and testing
 - Manual test: note a product's stock, place an order for 2, check the stock dropped by 2 and a `stock_movements` row exists
-- Automated tests:
+- Automated tests: `php artisan test tests/Feature/Inventory/RestoreStockOnCancelTest.php`
 
 ## Changelog
 | Date | Change | PR # | Author |
 | --- | --- | --- | --- |
 | | Starter code from instructor | — | Instructor |
+| 2026-12-12 | Implement `restoreStock()` on `OrderCancelled` with idempotency check and feature tests | — | @beansenttt |
