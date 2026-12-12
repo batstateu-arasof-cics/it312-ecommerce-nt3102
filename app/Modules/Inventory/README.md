@@ -27,7 +27,7 @@ Keeps `products.stock` correct: deducts on orders, restores on cancellation, rec
 
 **Your work: Must items (graded)**
 - [ ] 1. `restoreStock()`: add quantities back, record `cancel` movements, run only once per order
-- [ ] 2. Fire `StockLow` when a sale takes a product to or below the threshold
+- [x] 2. Fire `StockLow` when a sale takes a product to or below the threshold
 - [ ] 3. Admin stock page (`/admin/inventory`): every product's stock with a restock form that records a `restock` movement
 - [ ] 4. Feature tests: order deducts, cancel restores once, restock adds, `StockLow` fires (`Event::fake()`)
 
@@ -43,7 +43,7 @@ Keeps `products.stock` correct: deducts on orders, restores on cancellation, rec
 | `lowStock` | — | `Collection` of `Product` | Done |
 
 ## Events
-- Fires: `StockLow` (Must 2)
+- Fires: `StockLow` (Done)
 - Listens to: `OrderPlaced` → `DeductStockOnOrder`, `OrderCancelled` → `RestoreStockOnCancel`
 
 ## Dependencies used
@@ -64,9 +64,10 @@ None yet.
 
 ## Setup and testing
 - Manual test: note a product's stock, place an order for 2, check the stock dropped by 2 and a `stock_movements` row exists
-- Automated tests:
+- Automated tests: `php artisan test tests/Feature/Inventory/StockLowEventTest.php`
 
 ## Changelog
 | Date | Change | PR # | Author |
 | --- | --- | --- | --- |
 | | Starter code from instructor | — | Instructor |
+| 2026-12-12 | Dispatch `StockLow` after stock deduction when at or below threshold | — | @beansenttt |
