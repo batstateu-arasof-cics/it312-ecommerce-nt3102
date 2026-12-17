@@ -28,12 +28,12 @@ Keeps `products.stock` correct: deducts on orders, restores on cancellation, rec
 **Your work: Must items (graded)**
 - [ ] 1. `restoreStock()`: add quantities back, record `cancel` movements, run only once per order
 - [ ] 2. Fire `StockLow` when a sale takes a product to or below the threshold
-- [ ] 3. Admin stock page (`/admin/inventory`): every product's stock with a restock form that records a `restock` movement
-- [ ] 4. Feature tests: order deducts, cancel restores once, restock adds, `StockLow` fires (`Event::fake()`)
+- [x] 3. Admin stock page (`/admin/inventory`): every product's stock with a restock form that records a `restock` movement
+- [x] 4. Feature tests: order deducts, cancel restores once, restock adds, `StockLow` fires (`Event::fake()`)
 
 **Your work: Stretch items (bonus, after all Musts)**
-- [ ] Per-product stock history page
-- [ ] Manual correction with a reason (`adjustment` movements, can be negative)
+- [x] Per-product stock history page
+- [x] Manual correction with a reason (`adjustment` movements, can be negative)
 
 ## Interface provided — `App\Contracts\InventoryServiceInterface`
 | Method | Parameters | Returns | Status |
@@ -55,18 +55,23 @@ Keeps `products.stock` correct: deducts on orders, restores on cancellation, rec
 ## Database
 | Table | Columns | Migration file |
 | --- | --- | --- |
-| `stock_movements` | product_id, order_id, user_id, change, reason | `database/migrations/2026_01_02_000800_create_stock_movements_table.php` |
+| `stock_movements` | product_id, order_id, user_id, change, reason, note | `database/migrations/2026_01_02_000800_create_stock_movements_table.php`, `database/migrations/2026_01_03_000100_add_note_to_stock_movements_table.php` |
 
 The low-stock threshold is a setting, not a column: `config('inventory.low_stock_threshold')`, set by `LOW_STOCK_THRESHOLD` in `.env`.
 
 ## Routes
-None yet.
+| Method | URI | Controller@action | Middleware |
+| --- | --- | --- | --- |
+| GET | `/admin/inventory` | `InventoryController@index` | auth, admin |
+| GET | `/admin/inventory/{product}/history` | `InventoryController@history` | auth, admin |
+| POST | `/admin/inventory/{product}/adjust` | `InventoryController@adjust` | auth, admin |
 
 ## Setup and testing
 - Manual test: note a product's stock, place an order for 2, check the stock dropped by 2 and a `stock_movements` row exists
-- Automated tests:
+- Automated tests: `php artisan test tests/Feature/Inventory/InventoryAdminTest.php`
 
 ## Changelog
 | Date | Change | PR # | Author |
 | --- | --- | --- | --- |
 | | Starter code from instructor | — | Instructor |
+| 2026-12-18 | Add admin inventory page with restock, reasoned manual adjustments, stock history, and tests | — | @beansenttt |
