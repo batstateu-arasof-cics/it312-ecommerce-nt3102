@@ -48,7 +48,36 @@ class CartController extends Controller
         return redirect()->route('cart.index')->with('success', $product->name.' added to cart.');
     }
 
-    // TODO (Cart team): update(Request $request, CartItem $item)  - change quantity
+    public function update(Request $request, CartItem $item)
+    {
+        abort_unless((int) $item->user_id === (int) $request->user()->id, 403);
+
+        $data = $request->validate(['quantity' => ['required', 'integer', 'min:0']]);
+        $quantity = (int) $data['quantity'];
+
+        if ($quantity === 0) {
+            $item->delete();
+
+            return redirect()->route('cart.index')->with('success', 'Item removed from your cart.');
+        }
+
+        $product = $this->catalog->getProduct($item->product_id);
+
+        if ($product === null) {
+            return redirect()->route('cart.index')->with('error', 'This product is no longer available.');
+        }
+
+        if (! $this->catalog->isAvailable($product->id, $quantity)) {
+            return redirect()->route('cart.index')
+                ->with('error', "You can only have up to {$product->stock} units of {$product->name} in your cart.");
+        }
+
+        $item->quantity = $quantity;
+        $item->save();
+
+        return redirect()->route('cart.index')->with('success', $product->name.' quantity updated.');
+    }
+
     // TODO (Cart team): remove(Request $request, CartItem $item)  - delete one item
-    // Both must check that $item->user_id is the logged-in user.
+    // The remove action must check that $item->user_id is the logged-in user.
 }
