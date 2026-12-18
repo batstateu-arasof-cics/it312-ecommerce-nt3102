@@ -7,8 +7,9 @@
 
 | | |
 |---|---|
-| Group GitHub account | <GROUP GITHUB ACCOUNT> |
-| Members | 4 (names are in the class tracker) |
+| Group GitHub account | daryl023 |
+| Group Leader | Butiong, Ervin Daryl R. |
+| Members | Cabral, Samuel D.; Plata, Paul Asi; Mayari, Diana Lyn |
 
 ## Scope
 
@@ -91,4 +92,4 @@ None.
 | Date | Change | PR # | Author |
 |---|---|---|---|
 | — | Starter code from instructor | — | Instructor |
-| 2026-12-18 | Added forgot/reset password, profile edit with password change, address book, getDefaultAddress(), and feature tests | <PR #> | <AUTHOR> |
+| 2026-12-18 | Added forgot/reset password, profile edit with password change, address book, getDefaultAddress(), and feature tests | <PR #> | Butiong, Ervin Daryl R. |
