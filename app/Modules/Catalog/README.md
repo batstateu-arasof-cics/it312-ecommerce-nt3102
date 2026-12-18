@@ -8,7 +8,7 @@
 ## Team — Group 6
 | | |
 | --- | --- |
-| Group GitHub account | _not set yet: add it in your first PR_ |
+| Group GitHub account | `@josewhut` |
 | Members | 4 (names are in the class tracker) |
 
 ## Scope
@@ -25,7 +25,7 @@ Categories, product listing, product detail page, and admin product management w
 > - [x] `CatalogService::getProduct()` and `isAvailable()`
 
 **Your work: Must items (graded)**
-- [ ] 1. Category page (`/categories/{slug}`) and working links in the sidebar
+- [x] 1. Category page (`/categories/{slug}`) and working links in the sidebar
 - [ ] 2. Admin product list, create, edit, deactivate (`/admin/products`) with validation (price > 0, unique slug from name)
 - [ ] 3. Product image upload to `storage/app/public/products`; update `Product::imageUrl()`
 - [ ] 4. Admin category create, edit, delete + feature tests for the admin pages
@@ -64,13 +64,15 @@ Categories, product listing, product detail page, and admin product management w
 | --- | --- | --- | --- |
 | GET | `/products` | `ProductController@index` | — |
 | GET | `/products/{product:slug}` | `ProductController@show` | — |
+| GET | `/categories/{category:slug}` | `ProductController@category` | — |
 
 ## Setup and testing
 - Seeded data: 4 categories, 12 products
-- Manual test: open `/products`, open a product, check price and stock
-- Automated tests:
+- Manual test: open `/products`, click a category in the sidebar, check filtered products and product detail category link
+- Automated tests: `php artisan test tests/Feature/Catalog/CategoryPageTest.php`
 
 ## Changelog
 | Date | Change | PR # | Author |
 | --- | --- | --- | --- |
 | | Starter code from instructor | — | Instructor |
+| 2026-12-19 | Added category page, clickable sidebar links, and CategoryPageTest | — | Jose Anno P. Catapang Jr. (@josewhut) |

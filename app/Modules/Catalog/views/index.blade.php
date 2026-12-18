@@ -3,16 +3,8 @@
 @section('title', 'Shop')
 
 @section('content')
-<div class="flex gap-8">
-    <aside class="w-48 shrink-0">
-        <h2 class="font-semibold mb-2">Categories</h2>
-        <ul class="space-y-1 text-sm">
-            @foreach ($categories as $category)
-                {{-- TODO (Catalog team): link to the category page --}}
-                <li>{{ $category->name }}</li>
-            @endforeach
-        </ul>
-    </aside>
+<div class="flex flex-col md:flex-row gap-8">
+    @include('catalog::partials.category-sidebar', ['categories' => $categories])
 
     <section class="flex-1">
         <h1 class="text-2xl font-bold mb-6">All products</h1>

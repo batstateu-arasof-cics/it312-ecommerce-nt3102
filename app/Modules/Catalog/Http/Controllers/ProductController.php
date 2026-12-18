@@ -23,5 +23,16 @@ class ProductController extends Controller
         return view('catalog::show', compact('product'));
     }
 
-    // TODO (Catalog team): category page, e.g. category(Category $category)
+    public function category(Category $category)
+    {
+        $categoryIds = $category->children()->pluck('id')->push($category->id);
+        $products = Product::active()
+            ->whereIn('category_id', $categoryIds)
+            ->with('category')
+            ->latest()
+            ->paginate(12);
+        $categories = Category::orderBy('name')->get();
+
+        return view('catalog::category', compact('category', 'products', 'categories'));
+    }
 }
