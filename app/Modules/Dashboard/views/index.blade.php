@@ -21,6 +21,27 @@
     {{-- TODO (Dashboard team): orders by status --}}
 </div>
 
+    <section class="bg-white rounded shadow p-4 mb-8">
+        <h2 class="font-semibold mb-2">Daily sales</h2>
+        <canvas id="dailySalesChart"></canvas>
+    </section>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        const dailySales = @json($summary['daily_sales']);
+        new Chart(document.getElementById('dailySalesChart'), {
+            type: 'line',
+            data: {
+                labels: dailySales.map(d => d.date),
+                datasets: [{
+                    label: 'Daily sales (₱)',
+                    data: dailySales.map(d => d.total),
+                    tension: 0.2
+                }]
+            }
+        });
+    </script>
+
 <div class="grid md:grid-cols-2 gap-6">
     <section class="bg-white rounded shadow p-4">
         <h2 class="font-semibold mb-2">Low stock</h2>
