@@ -13,11 +13,16 @@ class ReportService implements ReportServiceInterface
             ->when($from, fn ($q) => $q->whereDate('created_at', '>=', $from))
             ->when($to, fn ($q) => $q->whereDate('created_at', '<=', $to));
 
-        // TODO (Dashboard team): orders_by_status, top_products (by quantity sold), average_order_value
+        // TODO (Dashboard team): orders_by_status, top_products (by quantity sold)
+
+        $totalSales = (float) (clone $orders)->sum('total');
+        $orderCount = (clone $orders)->count();
+        $averageOrderValue = $orderCount > 0 ? round($totalSales / $orderCount, 2) : 0.0;
 
         return [
-            'total_sales' => (float) (clone $orders)->sum('total'),
-            'order_count' => (clone $orders)->count(),
+            'total_sales' => $totalSales,
+            'order_count' => $orderCount,
+            'average_order_value' => $averageOrderValue,
         ];
     }
 }

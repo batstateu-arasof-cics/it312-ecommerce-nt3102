@@ -14,7 +14,11 @@
         <p class="text-sm text-gray-500">Orders</p>
         <p class="text-2xl font-bold">{{ $summary['order_count'] }}</p>
     </div>
-    {{-- TODO (Dashboard team): orders by status, average order value --}}
+    <div class="bg-white rounded shadow p-4">
+        <p class="text-sm text-gray-500">Average order value</p>
+        <p class="text-2xl font-bold">₱{{ number_format($summary['average_order_value'], 2) }}</p>
+    </div>
+    {{-- TODO (Dashboard team): orders by status --}}
 </div>
 
 <div class="grid md:grid-cols-2 gap-6">
