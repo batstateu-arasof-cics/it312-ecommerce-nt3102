@@ -68,4 +68,4 @@ None.
 | --- | --- | --- | --- |
 | | Starter code from instructor | — | Instructor |
 | 2026-12-18 | Add average order value on dashboard | #38 | @l1jixxs |
-| 2026-12-18 | Add daily sales chart (Chart.js) on dashboard | TBD | @l1jixxs |
+| 2026-12-18 | Add daily sales chart (Chart.js) on dashboard | #44 | @l1jixxs |
