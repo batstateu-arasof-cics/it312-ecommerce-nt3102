@@ -28,7 +28,7 @@ Keeps `products.stock` correct: deducts on orders, restores on cancellation, rec
 **Your work: Must items (graded)**
 - [ ] 1. `restoreStock()`: add quantities back, record `cancel` movements, run only once per order
 - [ ] 2. Fire `StockLow` when a sale takes a product to or below the threshold
-- [ ] 3. Admin stock page (`/admin/inventory`): every product's stock with a restock form that records a `restock` movement
+- [x] 3. Admin stock page (`/admin/inventory`): every product's stock with a restock form that records a `restock` movement
 - [ ] 4. Feature tests: order deducts, cancel restores once, restock adds, `StockLow` fires (`Event::fake()`)
 
 **Your work: Stretch items (bonus, after all Musts)**
@@ -60,7 +60,8 @@ Keeps `products.stock` correct: deducts on orders, restores on cancellation, rec
 The low-stock threshold is a setting, not a column: `config('inventory.low_stock_threshold')`, set by `LOW_STOCK_THRESHOLD` in `.env`.
 
 ## Routes
-None yet.
+- `GET /admin/inventory`: admin stock page (all products with stock and restock form)
+- `POST /admin/inventory/{product}/adjust`: restock a product and record a `restock` movement
 
 ## Setup and testing
 - Manual test: note a product's stock, place an order for 2, check the stock dropped by 2 and a `stock_movements` row exists
@@ -70,3 +71,4 @@ None yet.
 | Date | Change | PR # | Author |
 | --- | --- | --- | --- |
 | | Starter code from instructor | — | Instructor |
+| 2026-12-18 | Add admin stock page and restock form | — | 24-72475 |
