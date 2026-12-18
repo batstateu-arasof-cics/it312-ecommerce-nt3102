@@ -7,7 +7,9 @@
     <img src="{{ $product->imageUrl() }}" alt="{{ $product->name }}" class="w-full rounded">
 
     <div>
-        <p class="text-sm text-gray-500">{{ $product->category->name }}</p>
+        <p class="text-sm text-gray-500">
+            <a href="{{ route('catalog.category', $product->category) }}" class="hover:underline">{{ $product->category->name }}</a>
+        </p>
         <h1 class="text-2xl font-bold">{{ $product->name }}</h1>
         <p class="text-2xl font-bold my-3">₱{{ number_format($product->price, 2) }}</p>
         <p class="text-sm mb-4">{{ $product->stock > 0 ? $product->stock.' in stock' : 'Out of stock' }}</p>
