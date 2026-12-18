@@ -32,7 +32,7 @@ Categories, product listing, product detail page, and admin product management w
 
 **Your work: Stretch items (bonus, after all Musts)**
 - [ ] Multiple images per product
-- [ ] "Related products" on the product page
+- [x] "Related products" on the product page
 
 ## Interface provided — `App\Contracts\CatalogServiceInterface`
 | Method | Parameters | Returns | Status |
@@ -67,10 +67,11 @@ Categories, product listing, product detail page, and admin product management w
 
 ## Setup and testing
 - Seeded data: 4 categories, 12 products
-- Manual test: open `/products`, open a product, check price and stock
-- Automated tests:
+- Manual test: open `/products`, open a product, check price, stock, and related products
+- Automated tests: `php artisan test tests/Feature/Catalog/RelatedProductsTest.php`
 
 ## Changelog
 | Date | Change | PR # | Author |
 | --- | --- | --- | --- |
 | | Starter code from instructor | — | Instructor |
+| 2026-12-19 | Added related products section on product detail page and RelatedProductsTest | — | Jose Anno P. Catapang Jr. (@josewhut) |
