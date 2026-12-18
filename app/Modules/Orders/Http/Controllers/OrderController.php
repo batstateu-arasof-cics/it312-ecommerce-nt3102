@@ -2,6 +2,7 @@
 
 namespace App\Modules\Orders\Http\Controllers;
 
+use App\Contracts\ShippingServiceInterface;
 use App\Http\Controllers\Controller;
 use App\Modules\Orders\Models\Order;
 use Illuminate\Http\Request;
@@ -15,7 +16,15 @@ class OrderController extends Controller
         return view('orders::index', compact('orders'));
     }
 
-    // TODO (Orders team): show(Request $request, Order $order) - order detail page (items, totals, address,
-    //                 payment status, tracking from ShippingServiceInterface). Only the owner may see it.
+    public function show(Request $request, Order $order, ShippingServiceInterface $shipping)
+    {
+        abort_unless($order->user_id === $request->user()->id, 403);
+
+        $order->load('items');
+        $shipment = $shipping->getTracking($order->id);
+
+        return view('orders::show', compact('order', 'shipment'));
+    }
+
     // TODO (Orders team): cancel(Request $request, Order $order) - customer cancels a pending order.
 }
