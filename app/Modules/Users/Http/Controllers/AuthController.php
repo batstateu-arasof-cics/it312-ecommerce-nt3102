@@ -4,8 +4,11 @@ namespace App\Modules\Users\Http\Controllers;
 
 use App\Http\Controllers\Controller;
 use App\Models\User;
+use Illuminate\Auth\Events\PasswordReset;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Password as PasswordBroker;
 use Illuminate\Validation\Rules\Password;
 
 class AuthController extends Controller
@@ -61,5 +64,49 @@ class AuthController extends Controller
         return redirect()->route('catalog.index');
     }
 
-    // TODO (Users team): forgot password + reset password (password_reset_tokens table already exists)
+    public function showForgotPassword()
+    {
+        return view('users::forgot-password');
+    }
+
+    public function sendResetLink(Request $request)
+    {
+        $request->validate(['email' => ['required', 'email']]);
+
+        PasswordBroker::sendResetLink($request->only('email'));
+
+        // Same message whether or not the email exists, so accounts can't be guessed.
+        return back()->with('success', 'If that email is registered, a password reset link has been sent.');
+    }
+
+    public function showResetPassword(Request $request, string $token)
+    {
+        return view('users::reset-password', [
+            'token' => $token,
+            'email' => $request->query('email'),
+        ]);
+    }
+
+    public function resetPassword(Request $request)
+    {
+        $request->validate([
+            'token' => ['required'],
+            'email' => ['required', 'email'],
+            'password' => ['required', 'confirmed', Password::min(8)],
+        ]);
+
+        $status = PasswordBroker::reset(
+            $request->only('email', 'password', 'password_confirmation', 'token'),
+            function (User $user, string $password) {
+                $user->forceFill(['password' => Hash::make($password)])->save();
+                event(new PasswordReset($user));
+            }
+        );
+
+        if ($status === PasswordBroker::PASSWORD_RESET) {
+            return redirect()->route('login')->with('success', 'Your password has been reset. You can log in now.');
+        }
+
+        return back()->withErrors(['email' => __($status)])->onlyInput('email');
+    }
 }
