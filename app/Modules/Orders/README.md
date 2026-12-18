@@ -31,7 +31,7 @@ Checkout, order creation from the cart, customer order history and detail, cance
 - [ ] 4. Re-check stock for every item before placing the order + feature tests (totals, empty cart, cancel, invalid transition)
 
 **Your work: Stretch items (bonus, after all Musts)**
-- [ ] Address picker at checkout (after Users team's address book)
+- [x] Address picker at checkout (after Users team's address book)
 - [ ] Admin order filters by status and date, admin order detail page
 
 ## Interface provided — `App\Contracts\OrderServiceInterface`
@@ -76,3 +76,4 @@ Checkout, order creation from the cart, customer order history and detail, cance
 | Date | Change | PR # | Author |
 | --- | --- | --- | --- |
 | | Starter code from instructor | — | Instructor |
+| 2026-12-18 | Add saved address picker at checkout | — | sudo-apt-ian |
