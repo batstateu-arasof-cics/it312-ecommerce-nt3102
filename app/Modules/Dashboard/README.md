@@ -59,6 +59,17 @@ None.
 | --- | --- | --- | --- |
 | GET | `/admin` | `DashboardController@index` | auth, admin |
 
+## Integration diagram
+
+```mermaid
+flowchart LR
+    Admin["Admin User (auth + admin)"] --> DC["DashboardController (/admin, /admin/reports/sales)"]
+    DC -->|ReportServiceInterface| RS["ReportService::salesSummary(from, to)"]
+    DC -->|InventoryServiceInterface| IS["InventoryService::lowStock()"]
+    RS -. read-only .-> Orders["orders & order_items"]
+    IS -. read-only .-> Products["products (stock <= threshold)"]
+```
+
 ## Setup and testing
 - Manual test: log in as `admin@shop.test`, open `/admin`; place an order as the customer and refresh
 - Automated tests:
@@ -67,3 +78,4 @@ None.
 | Date | Change | PR # | Author |
 | --- | --- | --- | --- |
 | | Starter code from instructor | — | Instructor |
+| 2026-12-18 | Add module integration diagram to README | — | @beansenttt |

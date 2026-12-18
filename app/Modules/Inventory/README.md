@@ -62,6 +62,32 @@ The low-stock threshold is a setting, not a column: `config('inventory.low_stock
 ## Routes
 None yet.
 
+## Integration diagrams
+
+```mermaid
+sequenceDiagram
+    participant Orders as Orders Module
+    participant Event as App\Events
+    participant Inv as InventoryService
+    participant DB as products / stock_movements
+    participant Down as Dashboard & Notifications
+
+    Orders->>Event: OrderPlaced(order)
+    Event->>Inv: DeductStockOnOrder -> deductStock(order)
+    Inv->>DB: Lock product row, decrement products.stock, insert 'sale' movement
+    alt stock <= LOW_STOCK_THRESHOLD
+        Inv->>Event: StockLow(product)
+        Event-->>Down: Alert on /admin & admin email
+    end
+
+    Orders->>Event: OrderCancelled(order)
+    Event->>Inv: RestoreStockOnCancel -> restoreStock(order)
+    Inv->>DB: Check existing 'cancel' movement for order_id
+    alt Not yet restored
+        Inv->>DB: Increment products.stock, insert 'cancel' movement
+    end
+```
+
 ## Setup and testing
 - Manual test: note a product's stock, place an order for 2, check the stock dropped by 2 and a `stock_movements` row exists
 - Automated tests:
@@ -70,3 +96,4 @@ None yet.
 | Date | Change | PR # | Author |
 | --- | --- | --- | --- |
 | | Starter code from instructor | — | Instructor |
+| 2026-12-18 | Add integration sequence diagram for order placement, cancellation, and low-stock events | — | @beansenttt |
