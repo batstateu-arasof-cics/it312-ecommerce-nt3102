@@ -8,6 +8,7 @@ use App\Contracts\PaymentServiceInterface;
 use App\Contracts\ShippingServiceInterface;
 use App\Contracts\UserServiceInterface;
 use App\Http\Controllers\Controller;
+use App\Modules\Users\Models\Address;
 use Illuminate\Http\Request;
 
 class CheckoutController extends Controller
@@ -25,11 +26,12 @@ class CheckoutController extends Controller
             return redirect()->route('cart.index')->with('error', 'Your cart is empty.');
         }
 
-        $address = $users->getDefaultAddress($userId);
+        $addresses = Address::where('user_id', $userId)->orderByDesc('is_default')->get();
+        $address = $users->getDefaultAddress($userId) ?? $addresses->first();
         $subtotal = $cart->getSubtotal($userId);
         $shippingFee = $shipping->getShippingFee($address);
 
-        return view('orders::checkout', compact('items', 'address', 'subtotal', 'shippingFee'));
+        return view('orders::checkout', compact('items', 'address', 'addresses', 'subtotal', 'shippingFee'));
     }
 
     public function store(Request $request, OrderServiceInterface $orders, PaymentServiceInterface $payments)
@@ -37,6 +39,7 @@ class CheckoutController extends Controller
         $data = $request->validate([
             'payment_method' => ['required', 'in:cod,online'],
             'voucher_code' => ['nullable', 'string', 'max:50'],
+            'address_id' => ['nullable', 'integer'],
         ]);
 
         // TODO (Orders team): re-check stock for every item before creating the order (CatalogServiceInterface::isAvailable)

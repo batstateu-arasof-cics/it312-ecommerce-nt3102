@@ -10,10 +10,32 @@
     <div class="md:col-span-2 space-y-6">
         <section class="bg-white rounded shadow p-4">
             <h2 class="font-semibold mb-2">Shipping address</h2>
-            {{-- TODO (Orders team): let the customer pick from their addresses (Users team) and send address_id --}}
-            @if ($address)
-                <p>{{ $address->recipient }} · {{ $address->phone }}</p>
-                <p class="text-sm text-gray-600">{{ $address->fullAddress() }}</p>
+            @php
+                $selectedAddressId = (int) old('address_id', $address?->id ?? 0);
+            @endphp
+            @if ($addresses->isNotEmpty())
+                <div class="space-y-2">
+                    @foreach ($addresses as $addr)
+                        <label class="flex items-start gap-2.5 border rounded p-3 cursor-pointer hover:border-gray-400 has-[:checked]:border-gray-900 has-[:checked]:bg-gray-50">
+                            <input
+                                type="radio"
+                                name="address_id"
+                                value="{{ $addr->id }}"
+                                class="mt-1 accent-gray-900"
+                                @checked($selectedAddressId === $addr->id)
+                            >
+                            <span class="text-sm">
+                                <span class="font-medium text-gray-900">{{ $addr->recipient }}</span>
+                                <span class="text-gray-400">&middot;</span>
+                                <span>{{ $addr->phone }}</span>
+                                @if ($addr->is_default)
+                                    <span class="ml-1 text-xs px-2 py-0.5 rounded-full bg-gray-100 text-gray-700">Default</span>
+                                @endif
+                                <span class="block text-gray-600 mt-0.5">{{ $addr->fullAddress() }}</span>
+                            </span>
+                        </label>
+                    @endforeach
+                </div>
             @else
                 <p class="text-sm text-gray-600">No saved address yet.</p>
             @endif
