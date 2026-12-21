@@ -21,6 +21,15 @@ class SearchService implements SearchServiceInterface
 
         // TODO (Search team): category_id filter
         // TODO (Search team): min_price / max_price filter
+
+        if (isset($filters['min_price']) && $filters['min_price'] !== '') {
+            $products->where('price', '>=', (float) $filters['min_price']);
+        }
+
+        if (isset($filters['max_price']) && $filters['max_price'] !== '') {
+            $products->where('price', '<=', (float) $filters['max_price']);
+        }
+
         // TODO (Search team): min_rating filter (use ReviewServiceInterface or join reviews once Reviews team merges)
         // TODO (Search team): sort = price_asc | price_desc | newest
 

@@ -25,7 +25,7 @@ Keyword search, filters (category, price range, rating), sorting, and pagination
 
 **Your work: Must items (graded)**
 - [ ] 1. Category filter
-- [ ] 2. Price range filter (min, max)
+- [x] 2. Price range filter (min, max)
 - [ ] 3. Sorting: price low–high, high–low, newest
 - [ ] 4. Filter inputs that keep their values, validated in `SearchController` + feature tests combining filters
 
@@ -64,3 +64,4 @@ None.
 | Date | Change | PR # | Author |
 | --- | --- | --- | --- |
 | | Starter code from instructor | — | Instructor |
+| 2026-12-21 | Add min and max price range filter | TBD | Kate Flint Garcia |
