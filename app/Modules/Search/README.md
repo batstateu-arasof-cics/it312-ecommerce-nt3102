@@ -64,4 +64,4 @@ None.
 | Date | Change | PR # | Author |
 | --- | --- | --- | --- |
 | | Starter code from instructor | — | Instructor |
-| 2026-12-21 | Add min and max price range filter | TBD | Kate Flint Garcia |
+| 2026-12-21 | Add min and max price range filter | #55 | Kate Flint Garcia |
