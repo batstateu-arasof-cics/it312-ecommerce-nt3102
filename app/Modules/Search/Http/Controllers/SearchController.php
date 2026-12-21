@@ -13,10 +13,14 @@ class SearchController extends Controller
         $query = trim((string) $request->query('q', ''));
 
         // TODO (Search team): validate and pass the filter inputs
-        $filters = [];
+
+        $filters = [
+            'min_price' => $request->query('min_price'),
+            'max_price' => $request->query('max_price'),
+        ];
 
         $products = $search->search($query, $filters);
 
-        return view('search::index', compact('products', 'query'));
+        return view('search::index', compact('products', 'query', 'filters'));
     }
 }
