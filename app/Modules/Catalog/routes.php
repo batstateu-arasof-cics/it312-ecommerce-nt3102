@@ -1,6 +1,8 @@
 <?php
 
 use App\Modules\Catalog\Http\Controllers\ProductController;
+use App\Modules\Catalog\Http\Controllers\AdminProductController;
+use App\Modules\Catalog\Http\Controllers\AdminCategoryController;
 use Illuminate\Support\Facades\Route;
 
 // Catalog team - Product Catalog
@@ -8,11 +10,8 @@ use Illuminate\Support\Facades\Route;
 Route::get('/products', [ProductController::class, 'index'])->name('catalog.index');
 Route::get('/products/{product:slug}', [ProductController::class, 'show'])->name('catalog.show');
 
-// TODO (Catalog team): category page
-// Route::get('/categories/{category:slug}', [ProductController::class, 'category'])->name('catalog.category');
-
-// TODO (Catalog team): admin product and category management
-// Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(function () {
-//     Route::resource('products', AdminProductController::class);
-//     Route::resource('categories', AdminCategoryController::class);
-// });
+Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(function () {
+    Route::resource('products', AdminProductController::class)->except(['show']);
+    Route::patch('products/{product}/toggle', [AdminProductController::class, 'toggleActive'])->name('products.toggle');
+    Route::resource('categories', AdminCategoryController::class)->except(['show']);
+});

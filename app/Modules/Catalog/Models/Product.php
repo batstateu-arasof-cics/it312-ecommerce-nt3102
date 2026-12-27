@@ -5,6 +5,7 @@ namespace App\Modules\Catalog\Models;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Support\Facades\Storage;
 
 /**
  * Core model. Owner: Catalog team.
@@ -33,7 +34,14 @@ class Product extends Model
 
     public function imageUrl(): string
     {
-        // TODO (Catalog team): return the uploaded image from storage once image upload is built
-        return $this->image ?: 'https://placehold.co/400x300?text='.urlencode($this->name);
+        if ($this->image) {
+            if (str_starts_with($this->image, 'http://') || str_starts_with($this->image, 'https://')) {
+                return $this->image;
+            }
+
+            return Storage::disk('public')->url($this->image);
+        }
+
+        return 'https://placehold.co/400x300?text='.urlencode($this->name);
     }
 }
