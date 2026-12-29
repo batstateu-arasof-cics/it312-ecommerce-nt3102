@@ -23,9 +23,14 @@
 
     <section class="bg-white rounded shadow p-4 mb-8">
         <h2 class="font-semibold mb-2">Daily sales</h2>
-        <canvas id="dailySalesChart"></canvas>
+        @if (count($summary['daily_sales']) > 0)
+            <canvas id="dailySalesChart"></canvas>
+        @else
+            <p class="text-sm text-gray-500">No daily sales data yet.</p>
+        @endif
     </section>
 
+    @if (count($summary['daily_sales']) > 0)
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <script>
         const dailySales = @json($summary['daily_sales']);
@@ -41,6 +46,7 @@
             }
         });
     </script>
+    @endif
 
 <div class="grid md:grid-cols-2 gap-6">
     <section class="bg-white rounded shadow p-4">

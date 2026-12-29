@@ -32,7 +32,8 @@ The admin home page (`/admin`): sales figures, orders by status, top products, l
 
 **Your work: Stretch items (bonus, after all Musts)**
 - [x] Daily sales chart (Chart.js from a CDN)
-- [x] Average order value and comparison with the previous period
+- [x] Average order value
+- [ ] Comparison with the previous period
 
 ## Interface provided — `App\Contracts\ReportServiceInterface`
 | Method | Parameters | Returns | Status |
