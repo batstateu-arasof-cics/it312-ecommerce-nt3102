@@ -76,3 +76,4 @@ Checkout, order creation from the cart, customer order history and detail, cance
 | Date | Change | PR # | Author |
 | --- | --- | --- | --- |
 | | Starter code from instructor | — | Instructor |
+| 2026-12-18 | Re-check product stock before placing order |—| Angelic Maranan |
