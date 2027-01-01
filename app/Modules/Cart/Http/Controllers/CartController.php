@@ -3,6 +3,7 @@
 namespace App\Modules\Cart\Http\Controllers;
 
 use App\Contracts\CartServiceInterface;
+use App\Contracts\CatalogServiceInterface;
 use App\Http\Controllers\Controller;
 use App\Modules\Cart\Models\CartItem;
 use App\Modules\Catalog\Models\Product;
@@ -37,7 +38,27 @@ class CartController extends Controller
         return redirect()->route('cart.index')->with('success', $product->name.' added to cart.');
     }
 
-    // TODO (Cart team): update(Request $request, CartItem $item)  - change quantity
-    // TODO (Cart team): remove(Request $request, CartItem $item)  - delete one item
-    // Both must check that $item->user_id is the logged-in user.
+    public function update(Request $request, CartItem $item, CatalogServiceInterface $catalog)
+    {
+        abort_unless($item->user_id === $request->user()->id, 403);
+
+        $data = $request->validate(['quantity' => ['required', 'integer', 'min:1']]);
+
+        if (! $catalog->isAvailable($item->product_id, $data['quantity'])) {
+            return back()->withErrors(['quantity' => 'The requested quantity is not currently in stock.'])->withInput();
+        }
+
+        $item->update(['quantity' => $data['quantity']]);
+
+        return redirect()->route('cart.index')->with('success', 'Cart quantity updated.');
+    }
+
+    public function remove(Request $request, CartItem $item)
+    {
+        abort_unless($item->user_id === $request->user()->id, 403);
+
+        $item->delete();
+
+        return redirect()->route('cart.index')->with('success', 'Item removed from cart.');
+    }
 }

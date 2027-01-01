@@ -17,11 +17,22 @@
                 <tr class="border-b">
                     <td class="p-3">{{ $item->product->name }}</td>
                     <td class="p-3">₱{{ number_format($item->product->price, 2) }}</td>
-                    {{-- TODO (Cart team): quantity input that submits to cart.update --}}
-                    <td class="p-3">{{ $item->quantity }}</td>
+                    <td class="p-3">
+                        <form action="{{ route('cart.update', $item) }}" method="POST" class="flex items-center gap-2">
+                            @csrf
+                            @method('PATCH')
+                            <input type="number" name="quantity" min="1" value="{{ old('quantity', $item->quantity) }}" required class="w-20 border rounded px-2 py-1" aria-label="Quantity for {{ $item->product->name }}">
+                            <button type="submit" class="underline">Update</button>
+                        </form>
+                    </td>
                     <td class="p-3 text-right">₱{{ number_format($item->lineTotal(), 2) }}</td>
-                    {{-- TODO (Cart team): remove button that submits to cart.remove --}}
-                    <td class="p-3"></td>
+                    <td class="p-3 text-right">
+                        <form action="{{ route('cart.remove', $item) }}" method="POST" onsubmit="return confirm('Remove this item from your cart?')">
+                            @csrf
+                            @method('DELETE')
+                            <button type="submit" class="text-red-700 underline">Remove</button>
+                        </form>
+                    </td>
                 </tr>
             @endforeach
         </tbody>
@@ -32,5 +43,9 @@
         {{-- Integration point: Orders team owns the checkout.show route --}}
         <a href="{{ route('checkout.show') }}" class="bg-gray-900 text-white rounded px-4 py-2">Checkout</a>
     </div>
+@endif
+
+@if ($errors->any())
+    <div class="mt-4 text-red-700" role="alert">{{ $errors->first() }}</div>
 @endif
 @endsection
