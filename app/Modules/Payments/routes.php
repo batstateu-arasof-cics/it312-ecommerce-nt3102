@@ -1,6 +1,5 @@
 <?php
 
-use App\Modules\Payments\Http\Controllers\ReturnController;
 use App\Modules\Payments\Http\Controllers\WebhookController;
 use App\Modules\Payments\Http\Controllers\ReturnController;
 use Illuminate\Support\Facades\Route;
