@@ -25,7 +25,7 @@ Cash on delivery and online payment through a payment gateway. This semester the
 > - [x] Webhook route `POST /payments/webhook` (CSRF excluded)
 
 **Your work: Must items (graded)**
-- [ ] 1. Return pages `/payments/success` and `/payments/failed` the gateway redirects to, showing the order number and status
+- [x] 1. Return pages `/payments/success` and `/payments/failed` the gateway redirects to, showing the order number and status
 - [ ] 2. Webhook signature check in `WebhookController`: reject with 401 unless `X-Mock-Signature` matches (`hash_equals`)
 - [ ] 3. `handleWebhook()`: find the payment, update it once (ignore repeats), fire `PaymentConfirmed` on success
 - [ ] 4. Feature tests: online checkout with `Http::fake()`, valid and invalid webhook signatures, repeated webhook
@@ -58,6 +58,8 @@ Cash on delivery and online payment through a payment gateway. This semester the
 | Method | URI | Controller@action | Middleware |
 | --- | --- | --- | --- |
 | POST | `/payments/webhook` | `WebhookController` | web (CSRF excluded) |
+| GET | `/payments/success` | `ReturnController@success` | web, auth |
+| GET | `/payments/failed` | `ReturnController@failed` | web, auth |
 
 ## Setup and testing
 Run two servers in two terminals:
@@ -72,8 +74,10 @@ php -S localhost:9000 mock-gateway/index.php   # the gateway, http://localhost:9
 - The gateway dashboard at http://localhost:9000 lists every checkout and webhook it sent, and can resend a webhook (use it to test repeats).
 - Manual test: check out with "Pay online", click Pay on the gateway page, check the `payments` row and the order status.
 - Automated tests:
+  - `php artisan test --filter=PaymentsReturnPagesTest`
 
 ## Changelog
 | Date | Change | PR # | Author |
 | --- | --- | --- | --- |
+| 2027-01-02 | Added authenticated payment return pages and ownership checks (Must 1) | — | Group 5 |
 | | Starter code from instructor | — | Instructor |
